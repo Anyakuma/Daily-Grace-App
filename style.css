@@ -1,0 +1,326 @@
+:root {
+    --background: #f6f5ef;
+    --surface: #ffffff;
+    --primary: #153c32;
+    --primary-light: #eaf1eb;
+    --gold: #c49a51;
+    --text: #24332d;
+    --muted: #849087;
+    --border: #e8e9e1;
+    --shadow: 0 15px 45px rgba(20, 50, 40, 0.07);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: 25px 24px 50px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 65px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-icon {
+    background: var(--primary);
+    color: white;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--primary);
+}
+
+.brand p { font-size: 9px; letter-spacing: 2px; color: var(--muted); }
+
+.theme-toggle {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--text);
+}
+
+.welcome { margin-bottom: 35px; }
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 7vw, 52px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.welcome h2 em { color: var(--gold); }
+.welcome > p { color: var(--muted); font-size: 14px; }
+.today-date { margin-top: 17px; color: var(--primary); font-size: 12px; font-weight: 700; }
+
+.verse-card {
+    background: var(--primary);
+    color: white;
+    padding: 40px;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.verse-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.verse-label { color: #d6b979; font-size: 10px; letter-spacing: 2px; font-weight: 700; }
+.verse-category { font-size: 9px; background: rgba(255,255,255,0.13); padding: 6px 12px; border-radius: 20px; letter-spacing: 1px; }
+
+.cross-decoration {
+    color: rgba(255,255,255,0.12);
+    font-family: Georgia, serif;
+    font-size: 110px;
+    line-height: 1;
+    margin-top: 20px;
+    height: 70px;
+}
+
+.verse-card blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(23px, 4vw, 31px);
+    line-height: 1.5;
+    margin: 15px 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.verse-reference { color: #d8c49a; font-size: 13px; font-weight: 600; }
+.verse-actions { display: flex; align-items: center; gap: 12px; margin-top: 32px; }
+
+.primary-btn {
+    background: #d0ad70;
+    color: #18372e;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 22px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-btn:hover { background: #e5c58e; transform: translateY(-2px); }
+
+.icon-btn {
+    border: 1px solid rgba(255,255,255,0.4);
+    background: transparent;
+    color: white;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.icon-btn.saved { background: #d0ad70; color: #153c32; }
+
+.reflection-section, .prayer-section, .categories-section, .favorites-section { margin-top: 55px; }
+.section-heading { margin-bottom: 18px; }
+
+.section-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-top: 5px;
+    color: var(--primary);
+}
+
+.reflection-card {
+    background: var(--surface);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.reflection-icon { font-size: 25px; color: var(--gold); margin-bottom: 10px; }
+.reflection-card p { font-size: 14px; color: var(--text); line-height: 1.9; }
+
+.prayer-card { background: #eee9dc; border-radius: 16px; padding: 27px; color: #35483c; }
+.prayer-symbol { font-size: 25px; }
+
+.prayer-card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    margin: 13px 0;
+}
+
+.prayer-ending { font-size: 10px; letter-spacing: 3px; font-weight: 700; color: #9b7840; }
+
+.category-list { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+
+.category-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.category-btn.active, .category-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.verse-list { display: grid; gap: 12px; }
+
+.verse-item {
+    background: var(--surface);
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: 0.2s;
+}
+
+.verse-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.verse-item small { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+
+.verse-item p {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin: 7px 0;
+}
+
+.verse-item strong { color: var(--primary); font-size: 11px; }
+.verse-item button { float: right; background: none; border: none; cursor: pointer; color: var(--gold); font-size: 19px; }
+.empty-message { color: var(--muted); font-size: 13px; padding: 15px 0; }
+
+footer {
+    text-align: center;
+    margin-top: 75px;
+    padding-top: 35px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-cross { color: var(--gold); font-size: 25px; }
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: var(--primary);
+}
+
+footer p { color: var(--muted); font-size: 13px; margin: 5px 0 25px; }
+footer span { font-size: 9px; letter-spacing: 2px; color: var(--muted); }
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    background: var(--primary);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: 0.3s;
+    z-index: 10;
+    opacity: 0;
+}
+
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+body.dark {
+    --background: #111d19;
+    --surface: #1b2a24;
+    --primary: #b8d2bd;
+    --primary-light: #24382e;
+    --text: #e5e9e4;
+    --muted: #a1afa5;
+    --border: #304238;
+    --gold: #d4b274;
+    --shadow: 0 15px 45px rgba(0,0,0,0.2);
+}
+
+body.dark .verse-card { background: #254438; }
+body.dark .brand h1,
+body.dark .section-heading h3,
+body.dark footer h3,
+body.dark .today-date,
+body.dark .verse-item strong { color: var(--primary); }
+body.dark .prayer-card { background: #293b32; color: #e7e5d8; }
+
+@media (max-width: 520px) {
+    .app-container { padding: 20px 17px 40px; }
+    .topbar { margin-bottom: 45px; }
+    .verse-card { padding: 27px 22px; border-radius: 17px; }
+    .verse-card blockquote { font-size: 24px; }
+    .welcome h2 { font-size: 38px; }
+    .prayer-card { padding: 22px; }
+}
+
+/* Modern feature sections */
+.brand-icon { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: -2px; border-radius: 13px; }
+.feature-section { margin-top: 55px; }
+.devotional-card, .reading-card, .voice-card, .reminder-card, .journal-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 25px; box-shadow: var(--shadow);
+}
+.devotional-tabs { display: flex; gap: 8px; margin-bottom: 22px; }
+.devotional-tab { border: 1px solid var(--border); border-radius: 30px; background: transparent; color: var(--muted); padding: 8px 16px; cursor: pointer; font: inherit; font-size: 12px; }
+.devotional-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+.devotional-kicker, .reading-label { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+.devotional-card h4, .reading-card h4 { font: 600 25px 'Playfair Display', serif; color: var(--primary); margin: 7px 0 10px; }
+.devotional-card > p:not(.devotional-kicker) { font-size: 14px; line-height: 1.8; }
+.devotional-prompt { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-style: italic; }
+.reading-progress-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 12px; }
+.reading-progress-row strong, .reading-progress-count { color: var(--primary); font-size: 13px; }
+.reading-progress-row small { display: block; color: var(--muted); font-size: 11px; }
+.progress-track { height: 7px; background: var(--primary-light); border-radius: 20px; overflow: hidden; margin-bottom: 23px; }
+.progress-track span { display: block; height: 100%; width: 0; background: var(--gold); border-radius: inherit; transition: width .25s; }
+.reading-note, .voice-card p, .reminder-card > p { color: var(--muted); font-size: 13px; margin: 8px 0 18px; }
+.reading-status { color: var(--muted); font-size: 11px; margin-top: 10px; }
+.voice-card { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.voice-card strong { color: var(--primary); font-size: 14px; }
+.voice-card p { margin-bottom: 0; }
+.voice-dot { display: inline-block; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; margin-right: 9px; }
+.voice-actions, .journal-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.secondary-btn { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 12px 18px; border-radius: 30px; cursor: pointer; font-size: 12px; }
+.reminder-controls { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.reminder-controls label, .journal-card label { display: grid; gap: 6px; color: var(--primary); font-size: 12px; font-weight: 600; }
+.reminder-controls input { border: 1px solid var(--border); border-radius: 9px; padding: 9px; background: var(--background); color: var(--text); font: inherit; }
+.journal-card textarea { width: 100%; resize: vertical; margin: 10px 0 14px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--background); color: var(--text); font: inherit; font-size: 13px; }
+.journal-entry { border-top: 1px solid var(--border); padding: 14px 0; }
+.journal-entries { margin-top: 18px; }
+.journal-entry small { color: var(--gold); font-size: 10px; }
+.journal-entry p { white-space: pre-wrap; font-size: 13px; margin-top: 5px; }
+body.dark .devotional-card h4, body.dark .reading-card h4, body.dark .reading-progress-row strong, body.dark .reading-progress-count, body.dark .voice-card strong, body.dark .reminder-controls label, body.dark .journal-card label { color: #e9e6d9; }
+body.dark .progress-track { background: #30443d; }
+@media (max-width: 560px) { .voice-card { align-items: flex-start; flex-direction: column; } .devotional-card, .reading-card, .voice-card, .reminder-card, .journal-card { padding: 20px; } }

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b27">
+    <title>Daily Grace | Bible Inspiration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="app-container">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">DG</div>
+                <div>
+                    <h1>Daily Grace</h1>
+                    <p>GROW IN FAITH, EVERY DAY</p>
+                </div>
+            </div>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle colour theme">☾</button>
+        </header>
+
+        <section class="welcome">
+            <span class="eyebrow">YOUR DAILY MOMENT WITH GOD</span>
+            <h2>A word for your <em>soul.</em></h2>
+            <p>Pause. Reflect. Believe. God's promises are still true.</p>
+            <div class="today-date" id="todayDate"></div>
+        </section>
+
+        <section class="verse-card">
+            <div class="verse-top">
+                <span class="verse-label">✦ VERSE OF THE DAY</span>
+                <span class="verse-category" id="verseCategory">ASSURANCE</span>
+            </div>
+            <div class="cross-decoration">“</div>
+            <blockquote id="verseText">Loading your daily Bible verse...</blockquote>
+            <p class="verse-reference" id="verseReference"></p>
+            <div class="verse-actions">
+                <button id="shareBtn" class="primary-btn">↗ Share Verse</button>
+                <button id="favoriteBtn" class="icon-btn" aria-label="Save favourite">♡</button>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <div class="section-heading">
+                <span class="eyebrow">TAKE IT TO HEART</span>
+                <h3>Today's Reflection</h3>
+            </div>
+            <div class="reflection-card">
+                <div class="reflection-icon">✧</div>
+                <p id="reflectionText"></p>
+            </div>
+        </section>
+
+        <section class="prayer-section">
+            <div class="section-heading">
+                <span class="eyebrow">A MOMENT OF FAITH</span>
+                <h3>Today's Prayer</h3>
+            </div>
+            <div class="prayer-card">
+                <span class="prayer-symbol">🙏</span>
+                <p id="prayerText"></p>
+                <span class="prayer-ending">AMEN.</span>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <div class="section-heading">
+                <span class="eyebrow">FEED YOUR SPIRIT</span>
+                <h3>Explore by Faith</h3>
+            </div>
+            <div class="category-list">
+                <button class="category-btn active" data-category="All">All</button>
+                <button class="category-btn" data-category="Assurance">Assurance</button>
+                <button class="category-btn" data-category="Grace">Grace</button>
+                <button class="category-btn" data-category="Faith">Faith</button>
+                <button class="category-btn" data-category="Hope">Hope</button>
+                <button class="category-btn" data-category="Strength">Strength</button>
+                <button class="category-btn" data-category="Love">Love</button>
+            </div>
+            <div class="verse-list" id="verseList"></div>
+        </section>
+
+        <section class="favorites-section">
+            <div class="section-heading">
+                <span class="eyebrow">KEEP WHAT INSPIRES YOU</span>
+                <h3>My Saved Verses ♡</h3>
+            </div>
+            <div id="favoritesList" class="verse-list">
+                <p class="empty-message">Your favourite verses will appear here.</p>
+            </div>
+        </section>
+
+
+        <section class="feature-section" id="devotionalSection">
+            <div class="section-heading">
+                <span class="eyebrow">MAKE SPACE FOR GOD</span>
+                <h3>Morning &amp; Evening</h3>
+            </div>
+            <div class="devotional-card">
+                <div class="devotional-tabs">
+                    <button class="devotional-tab active" data-period="morning">Morning</button>
+                    <button class="devotional-tab" data-period="evening">Evening</button>
+                </div>
+                <p class="devotional-kicker" id="devotionalKicker">BEGIN WITH GRATITUDE</p>
+                <h4 id="devotionalTitle">Meet the day with grace.</h4>
+                <p id="devotionalBody">Before the day becomes busy, take a moment to be still, give thanks, and place your plans in God's hands.</p>
+                <p class="devotional-prompt" id="devotionalPrompt">What is one thing you are trusting God with today?</p>
+            </div>
+        </section>
+
+        <section class="feature-section" id="readingPlanSection">
+            <div class="section-heading">
+                <span class="eyebrow">A YEAR IN THE WORD</span>
+                <h3>365 Days of Scripture</h3>
+            </div>
+            <div class="reading-card">
+                <div class="reading-progress-row">
+                    <div><strong id="readingDay">Day 1 of 365</strong><small id="readingProgressText">0% completed</small></div>
+                    <span class="reading-progress-count" id="readingCount">0 / 365</span>
+                </div>
+                <div class="progress-track"><span id="readingProgressBar"></span></div>
+                <p class="reading-label">TODAY'S READING</p>
+                <h4 id="readingReferences">Genesis 1–3</h4>
+                <p class="reading-note">Read the chapters in your preferred Bible. Mark the day complete when you are done.</p>
+                <button id="completeReadingBtn" class="primary-btn">Mark reading complete</button>
+                <p id="readingStatus" class="reading-status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="feature-section" id="voiceSection">
+            <div class="section-heading">
+                <span class="eyebrow">LISTEN &amp; REFLECT</span>
+                <h3>Voice Scripture</h3>
+            </div>
+            <div class="voice-card">
+                <div><span class="voice-dot"></span><strong>Listen to today's verse</strong><p>Hear the verse read aloud using your device's voice.</p></div>
+                <div class="voice-actions">
+                    <button id="listenBtn" class="primary-btn">▶ Listen</button>
+                    <button id="stopListenBtn" class="secondary-btn">Stop</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section" id="reminderSection">
+            <div class="section-heading">
+                <span class="eyebrow">A GENTLE NUDGE</span>
+                <h3>Faith Notifications</h3>
+            </div>
+            <div class="reminder-card">
+                <p>Receive a morning and evening reminder to pause for Scripture and prayer.</p>
+                <div class="reminder-controls">
+                    <label>Morning <input id="morningReminder" type="time" value="07:00"></label>
+                    <label>Evening <input id="eveningReminder" type="time" value="20:00"></label>
+                </div>
+                <button id="enableRemindersBtn" class="primary-btn">Enable reminders</button>
+                <p id="reminderStatus" class="reading-status" aria-live="polite">Reminders work while this app is open in your browser.</p>
+            </div>
+        </section>
+
+        <section class="feature-section" id="journalSection">
+            <div class="section-heading">
+                <span class="eyebrow">YOUR PRIVATE SPACE</span>
+                <h3>Prayer Journal</h3>
+            </div>
+            <div class="journal-card">
+                <label for="journalEntry">Write a prayer, reflection, or testimony</label>
+                <textarea id="journalEntry" rows="5" placeholder="Dear God..."></textarea>
+                <div class="journal-actions">
+                    <button id="saveJournalBtn" class="primary-btn">Save entry</button>
+                    <span id="journalStatus" class="reading-status" aria-live="polite"></span>
+                </div>
+                <div id="journalEntries" class="journal-entries"><p class="empty-message">Your saved entries will appear here on this device.</p></div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-cross">✝</div>
+            <h3>Walk by faith.</h3>
+            <p>Live in grace. Rest in His promises.</p>
+            <span>DAILY GRACE · SCRIPTURE FOR EVERY DAY</span>
+        </footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
